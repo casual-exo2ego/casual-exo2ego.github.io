@@ -27,7 +27,7 @@ h1{line-height:1.15;letter-spacing:-1.6px;font-weight:650}
 .authors,.pair-labels{font-size:18px}
 .authors{display:flex;flex-wrap:wrap;justify-content:center;column-gap:27px;row-gap:6px;margin-top:27px}
 .authors a{color:var(--blue)}
-.affiliations{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;margin:8px 0 0;padding:0;list-style:none;font-size:16px}
+.affiliations{display:flex;justify-content:safe center;gap:clamp(12px,2vw,20px);margin-top:8px;overflow-x:auto;white-space:nowrap;font-size:clamp(14px,1.5vw,16px)}
 .authors sup,.affiliations sup{font-size:.7em;line-height:0}
 .affiliations sup{margin-right:.15em}
 .resources{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:23px}
