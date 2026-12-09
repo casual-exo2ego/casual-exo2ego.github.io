@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Casual Exo2Ego generates first-person videos from a single casual third-person recording, including moving-camera videos.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Casual Exo2Ego: From Third-Person Recordings to First-Person Videos">
+  <meta property="og:description" content="See a recording from the performer's perspective. Explore 20 examples and qualitative comparisons.">
+  <meta property="og:type" content="website">
+  <title>Casual Exo2Ego · From Third-Person Recordings to First-Person Videos</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/content.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <nav class="navigation container" aria-label="Main navigation">
+      <a class="wordmark" href="#home">Casual <span>Exo2Ego</span></a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#comparisons">Comparisons</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero container" id="home" aria-labelledby="project-title">
+      <h1 id="project-title"><span class="project-name">Casual Exo2Ego</span><span class="project-title">From Third-Person Recordings<br class="desktop-break"> to First-Person Videos</span></h1>
+      <div class="authors" aria-label="Authors">
+        <a href="https://shihmengli.github.io/" target="_blank" rel="noopener noreferrer">Meng-Li Shih</a>
+        <a href="https://yuhsuanyeh.github.io/" target="_blank" rel="noopener noreferrer">Yu-Hsuan Yeh</a>
+        <a href="https://yulunalexliu.github.io/" target="_blank" rel="noopener noreferrer">Yu-Lun Liu</a>
+        <a href="https://homes.cs.washington.edu/~curless/" target="_blank" rel="noopener noreferrer">Brian Curless</a>
+      </div>
+      <div class="resources" aria-label="Project resources">
+        <!-- Add real URLs here and remove aria-disabled and the coming-soon label. -->
+        <a class="resource" data-resource="paper" role="link" aria-disabled="true" tabindex="0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M8 12h8M8 16h6"/></svg>
+          Paper <span class="soon">Coming soon</span>
+        </a>
+        <a class="resource" data-resource="code" role="link" aria-disabled="true" tabindex="0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20"/></svg>
+          Code <span class="soon">Coming soon</span>
+        </a>
+      </div>
+      <div class="showcase" id="teaser" aria-label="Featured examples">
+        <div class="pair-labels"><span>Third-person input video &amp; Estimated ego camera pose</span><span class="ours-label">Generated first-person video</span></div>
+        <div class="player pair-player" id="teaser-player">
+          <img class="player-poster" src="assets/posters/parkour.webp" alt="Parkour: third-person input video with estimated ego camera pose beside the generated first-person video" width="1346" height="480" fetchpriority="high">
+          <video muted playsinline preload="none" aria-label="Parkour: third-person input video with estimated ego camera pose beside the generated first-person video"></video>
+          <button class="play-overlay" type="button"><span class="play-symbol" aria-hidden="true">▶</span><span>Play example</span></button>
+          <p class="player-error" role="status" hidden></p>
+        </div>
+        <div class="showcase-bottom">
+          <div class="choice-buttons" id="teaser-choices" role="group" aria-label="Select a featured example"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section abstract-section" id="abstract" aria-labelledby="abstract-heading">
+      <div class="reading-width">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p>Generating a first-person video from a casual third-person recording requires showing the same activity from a very different viewpoint. This task becomes especially challenging when the recording camera moves. To address this challenge, we introduce <strong>Casual Exo2Ego</strong>, a framework that generates egocentric video from a single monocular exocentric video. Our method combines reconstructed scene geometry, human motion, and camera cues to guide a pretrained video generator. To support diverse activities and camera motion, we train the model on real and synthetic data covering recordings from both static and moving cameras. Quantitative evaluations on Ego-Exo4D and Nymeria show that our method improves visual fidelity and video quality over existing methods. Additionally, qualitative results on DAVIS demonstrate the method's effectiveness on casual, in-the-wild recordings.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="method" aria-labelledby="method-heading">
+      <div class="section-heading">
+        <h2 id="method-heading">Method overview</h2>
+      </div>
+      <figure class="method-figure">
+        <a href="assets/figures/method.webp" target="_blank" rel="noopener" aria-label="Open the method diagram at full resolution">
+          <img src="assets/figures/method.webp" alt="Method overview: reconstruct and align scene geometry and body motion to estimate an ego camera; render RGB, body, and lattice conditions; use these conditions and the exocentric video to guide a pretrained video generator." loading="lazy" decoding="async">
+        </a>
+        <figcaption>We reconstruct the scene and the performer, estimate a first-person camera trajectory, and render three complementary conditions: an RGB prior, the body, and a synthetic lattice. Together with the input video, these conditions guide the video generator.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="results-heading">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="eyebrow" id="results-heading">Explore the results</h2>
+        </div>
+        <div class="results-layout">
+          <div class="result-stage">
+            <div class="stage-heading"><h3 id="result-title">Bike trial</h3><span id="result-position">1 / 36</span></div>
+            <div class="pair-labels"><span>Third-person input video &amp; Estimated ego camera pose</span><span class="ours-label">Generated first-person video</span></div>
+            <div class="player pair-player" id="results-player">
+              <img class="player-poster" src="assets/posters/bike-trial.webp" alt="Bike trial: third-person input video with estimated ego camera pose beside the generated first-person video" width="1346" height="480" loading="lazy" decoding="async">
+              <video muted playsinline loop preload="none" aria-label="Bike trial: third-person input video with estimated ego camera pose beside the generated first-person video"></video>
+              <button class="play-overlay" type="button"><span class="play-symbol" aria-hidden="true">▶</span><span>Play example</span></button>
+              <p class="player-error" role="status" hidden></p>
+            </div>
+            <div class="stage-footer"><p>Input and output play in sync.</p><div class="pager"><button id="previous-result" type="button">Previous</button><button id="next-result" type="button">Next</button></div></div>
+          </div>
+          <div class="thumbnail-grid" id="result-choices" role="group" aria-label="Choose a result"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="comparisons" aria-labelledby="comparisons-heading">
+      <div class="section-heading">
+        <h2 class="eyebrow" id="comparisons-heading">Qualitative comparisons</h2>
+      </div>
+      <div class="comparison-choices choice-buttons" id="comparison-choices" role="group" aria-label="Select a comparison dataset"></div>
+      <div class="player comparison-player" id="comparison-player">
+        <img class="player-poster" src="assets/posters/nymeria.webp" alt="Nymeria comparison: third-person input, Casual Exo2Ego, ground-truth ego, EgoX, Vista4D, and CrossView" width="1440" height="792" loading="lazy" decoding="async">
+        <video muted playsinline loop preload="none" aria-label="Nymeria qualitative comparison"></video>
+        <button class="play-overlay" type="button"><span class="play-symbol" aria-hidden="true">▶</span><span>Play comparison</span></button>
+        <p class="player-error" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section class="section acknowledgements" id="acknowledgements" aria-labelledby="acknowledgements-heading">
+      <div class="reading-width">
+        <h2 id="acknowledgements-heading">Acknowledgements</h2>
+        <p>We thank <a href="https://jingweim.github.io/" target="_blank" rel="noopener noreferrer">Jingwei Ma</a>, <a href="https://lemonatsu.github.io/" target="_blank" rel="noopener noreferrer">Shih-Yang Su</a>, <a href="https://www.linkedin.com/in/ying-huan-chen-6902a9209/" target="_blank" rel="noopener noreferrer">Ying-Huan Chen</a>, <a href="https://liubl1217.github.io/" target="_blank" rel="noopener noreferrer">Benlin Liu</a>, and <a href="https://www.linkedin.com/in/chun-feng-b6013935b/" target="_blank" rel="noopener noreferrer">Feng Chun</a> for their insightful and meaningful discussions, and Lenovo, Google, and the UW Reality Lab for supporting this work.</p>
+      </div>
+    </section>
+    <noscript><p class="container noscript-message">Enable JavaScript to browse and play the video examples. The abstract, method, and image previews remain available.</p></noscript>
+  </main>
+  <footer class="footer container"><span>Casual Exo2Ego</span></footer>
+</body>
+</html>
