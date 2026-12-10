@@ -15,9 +15,7 @@
       this.message = this.root.querySelector(".player-error");
       this.comparison = comparison;
       this.generation = 0;
-      this.visible = false;
       this.select(item);
-      this.initialAutoplayPending = true;
       this.button.addEventListener("click", () => this.play({ focusVideo: true }));
       this.video.addEventListener("play", () => {
         if (this.video.paused || !this.video.hasAttribute("src")) return;
@@ -32,7 +30,6 @@
     }
 
     select(item) {
-      this.initialAutoplayPending = false;
       this.release();
       this.item = item;
       this.poster.src = item.poster;
@@ -48,7 +45,6 @@
     }
 
     async play({ focusVideo = false } = {}) {
-      this.initialAutoplayPending = false;
       if (activePlayer && activePlayer !== this) activePlayer.release();
       activePlayer = this;
       const generation = ++this.generation;
@@ -119,6 +115,7 @@
   const teaserChoices = document.getElementById("teaser-choices");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let teaserIndex = 0;
+  let teaserVisible = false;
   let teaserPaused = false;
 
   function selectTeaser(index) {
@@ -128,18 +125,17 @@
     teaserPlayer.play();
   }
 
-  function autoplayVisiblePlayer() {
-    if (document.hidden || activePlayer || reducedMotion.matches) return;
-    const next = players.find(player => player.visible &&
-      (player === teaserPlayer ? !teaserPaused : player.initialAutoplayPending));
-    if (next) next.play();
+  function autoplayVisibleTeaser() {
+    if (teaserVisible && !document.hidden && !activePlayer && !teaserPaused && !reducedMotion.matches) {
+      teaserPlayer.play();
+    }
   }
 
   teasers.forEach((item, index) => {
     teaserChoices.append(choice(item.title, () => selectTeaser(index)));
   });
   teaserPlayer.video.addEventListener("ended", () => {
-    if (teaserPlayer.video.ended && teaserPlayer.visible && !document.hidden && !reducedMotion.matches) {
+    if (teaserPlayer.video.ended && teaserVisible && !document.hidden && !reducedMotion.matches) {
       selectTeaser((teaserIndex + 1) % teasers.length);
     }
   });
@@ -207,17 +203,16 @@
   if ("IntersectionObserver" in window) {
     const visibilityObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        const player = players.find(player => player.root === entry.target);
-        player.visible = entry.isIntersecting;
-        if (!player.visible) player.release();
+        if (entry.target === teaserPlayer.root) teaserVisible = entry.isIntersecting;
+        if (!entry.isIntersecting) players.find(player => player.root === entry.target).release();
       });
-      autoplayVisiblePlayer();
+      autoplayVisibleTeaser();
     }, { threshold: 0 });
     players.forEach(player => visibilityObserver.observe(player.root));
   }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) players.forEach(player => player.release());
-    else autoplayVisiblePlayer();
+    else autoplayVisibleTeaser();
   });
   window.addEventListener("pagehide", () => players.forEach(player => player.release()));
 })();
