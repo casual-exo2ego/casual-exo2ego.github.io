@@ -434,16 +434,16 @@ window.PROJECT_MEDIA = {
       "frames": 90
     },
     {
-      "id": "subway",
-      "title": "Subway",
+      "id": "hike",
+      "title": "Hike",
       "group": "results",
-      "video": "assets/media/subway.mp4",
-      "poster": "assets/posters/subway.webp",
-      "thumbnail": "assets/thumbs/subway.webp",
+      "video": "assets/media/hike.mp4",
+      "poster": "assets/posters/hike.webp",
+      "thumbnail": "assets/thumbs/hike.webp",
       "width": 1346,
       "height": 480,
       "fps": 30,
-      "frames": 73
+      "frames": 49
     },
     {
       "id": "swing",
