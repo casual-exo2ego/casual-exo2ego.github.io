@@ -38,6 +38,42 @@ window.PROJECT_MEDIA = {
       "frames": 39
     },
     {
+      "id": "breakdance-flare",
+      "title": "Breakdance flare",
+      "group": "results",
+      "video": "assets/media/breakdance-flare.mp4",
+      "poster": "assets/posters/breakdance-flare.webp",
+      "thumbnail": "assets/thumbs/breakdance-flare.webp",
+      "width": 1346,
+      "height": 480,
+      "fps": 30,
+      "frames": 49
+    },
+    {
+      "id": "kite-surf",
+      "title": "Kite surf",
+      "group": "results",
+      "video": "assets/media/kite-surf.mp4",
+      "poster": "assets/posters/kite-surf.webp",
+      "thumbnail": "assets/thumbs/kite-surf.webp",
+      "width": 1346,
+      "height": 480,
+      "fps": 30,
+      "frames": 39
+    },
+    {
+      "id": "kid-football",
+      "title": "Kid football",
+      "group": "results",
+      "video": "assets/media/kid-football.mp4",
+      "poster": "assets/posters/kid-football.webp",
+      "thumbnail": "assets/thumbs/kid-football.webp",
+      "width": 1346,
+      "height": 480,
+      "fps": 30,
+      "frames": 49
+    },
+    {
       "id": "bike-trial",
       "title": "Bike trial",
       "group": "results",
@@ -180,18 +216,6 @@ window.PROJECT_MEDIA = {
       "height": 480,
       "fps": 30,
       "frames": 56
-    },
-    {
-      "id": "hoverboard",
-      "title": "Hoverboarding",
-      "group": "results",
-      "video": "assets/media/hoverboard.mp4",
-      "poster": "assets/posters/hoverboard.webp",
-      "thumbnail": "assets/thumbs/hoverboard.webp",
-      "width": 1346,
-      "height": 480,
-      "fps": 30,
-      "frames": 73
     },
     {
       "id": "juggle",
@@ -374,30 +398,6 @@ window.PROJECT_MEDIA = {
       "frames": 73
     },
     {
-      "id": "scooter-black",
-      "title": "Black scooter",
-      "group": "results",
-      "video": "assets/media/scooter-black.mp4",
-      "poster": "assets/posters/scooter-black.webp",
-      "thumbnail": "assets/thumbs/scooter-black.webp",
-      "width": 1346,
-      "height": 480,
-      "fps": 30,
-      "frames": 39
-    },
-    {
-      "id": "scooter-gray",
-      "title": "Gray scooter",
-      "group": "results",
-      "video": "assets/media/scooter-gray.mp4",
-      "poster": "assets/posters/scooter-gray.webp",
-      "thumbnail": "assets/thumbs/scooter-gray.webp",
-      "width": 1346,
-      "height": 480,
-      "fps": 30,
-      "frames": 73
-    },
-    {
       "id": "snowboard",
       "title": "Snowboarding",
       "group": "results",
@@ -498,14 +498,14 @@ window.PROJECT_MEDIA = {
     {
       "id": "davis",
       "title": "DAVIS",
-      "subtitle": "Breakdance flare",
+      "subtitle": "Black scooter",
       "paired": false,
       "video": "assets/media/davis.mp4",
       "poster": "assets/posters/davis.webp",
       "width": 1440,
       "height": 792,
       "fps": 30,
-      "frames": 49
+      "frames": 39
     }
   ]
 };
