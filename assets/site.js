@@ -164,14 +164,15 @@
   results.forEach((item, index) => {
     const button = choice("", () => {
       selectResult(index);
-      // Keep the chosen preview visible when selecting a lower thumbnail on mobile.
+      // Bring the player back into view when a lower thumbnail is clicked.
       const rect = resultPlayer.root.getBoundingClientRect();
       if (rect.bottom < 120) {
-        document.querySelector(".result-stage").scrollIntoView({ block: "start" });
+        document.querySelector(".result-stage").scrollIntoView({ block: "start", behavior: "instant" });
       }
+      resultPlayer.play();
     });
     button.className = "thumbnail";
-    button.setAttribute("aria-label", `Select ${item.title}`);
+    button.setAttribute("aria-label", `Play ${item.title}`);
     const image = document.createElement("img");
     image.src = item.thumbnail;
     image.alt = "";
@@ -194,6 +195,7 @@
     comparisonChoices.append(choice(item.title, () => {
       comparisonPlayer.select(item);
       markSelected(comparisonChoices, index);
+      comparisonPlayer.play();
     }));
   });
   markSelected(comparisonChoices, 0);
