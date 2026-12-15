@@ -88,6 +88,7 @@ h3{font-size:19px;letter-spacing:-.2px;font-weight:600}
 .acknowledgements a{text-decoration:underline}
 .acknowledgements h2{font-size:27px}
 .acknowledgements p{margin-top:20px;line-height:1.9}
+#citation pre{margin:24px 0 0;padding:clamp(14px,3vw,24px);background:var(--surface);border-radius:var(--radius);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
 .footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:25px;font-size:13px}
 .footer>span:first-child{font-weight:650}
 .noscript-message{background:#fff2ce;padding:20px;margin-block:20px}
